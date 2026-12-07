@@ -1,0 +1,59 @@
+name: Build Check
+
+# Manual-only until public production: this full Xcode + Rust build is the
+# heaviest macOS-runner job, so it doesn't auto-run on push/PR. Trigger it
+# from the Actions tab (or `gh workflow run "Build Check"`) before a release.
+# It also runs the macOS-only security gates (plutil entitlement/plist lint +
+# Swift/entitlement code checks) that used to live in the auto Security Check;
+# the cross-platform secret/dependency scans stay automatic on ubuntu there.
+# To restore auto-CI at launch, re-add: push (branches: [main]) + pull_request.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository (with submodules)
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Cache Swift Packages
+        uses: actions/cache@v4
+        with:
+          path: SourcePackages
+          key: spm-${{ runner.os }}-${{ hashFiles('Package.resolved') }}
+          restore-keys: |
+            spm-${{ runner.os }}-
+
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            asian-autocorrect/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('asian-autocorrect/Cargo.lock') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: brew install cmake libomp rust ripgrep
+
+      - name: Security gates (entitlements, plists, code hygiene)
+        run: zsh ./Scripts/security_scan.sh
+
+      - name: Set up Ruby (for xcpretty)
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+
+      - name: Install xcpretty
+        run: gem install xcpretty
+
+      - name: Make run.sh executable
+        run: chmod +x ./run.sh
+
+      - name: Build with run.sh
+        run: ./run.sh build

@@ -1,0 +1,412 @@
+@import "tailwindcss";
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Design system ported from Other Shapes / Pad.
+   Olma defaults to a light (ivory) theme. `.dark` on <html> selects the dark
+   theme; the ThemeProvider + a no-flash inline script toggle that class and
+   persist the choice. Light = no class, so SSR markup is correct by default.
+   ────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-highlight: hsl(var(--highlight));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-input-background: hsl(var(--input-background));
+  --color-input-foreground: hsl(var(--input-foreground));
+  --color-ring: hsl(var(--ring));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-fade-out: fade-out 0.15s ease-out;
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  /* Maitree is the display serif — use `font-serif` for hero/display headings. */
+  --font-serif: var(--font-maitree);
+
+  @keyframes accordion-down {
+    from { height: 0; opacity: 0; }
+    to { height: var(--radix-accordion-content-height); opacity: 1; }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); opacity: 1; }
+    to { height: 0; opacity: 0; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+}
+
+@layer base {
+  :root {
+    --leading-tight: 1.1;
+    --leading-snug: 1.3;
+    --leading-normal: 1.6;
+    --leading-relaxed: 1.625;
+    --section-mb: 3rem;
+    --section-mb-lg: 4rem;
+    --container-prose: 620px;
+    /* Standard content container — matches Frontify's --container-max-width. */
+    --container-max: 1600px;
+
+    /* ── Light palette (ivory) — the default theme ─────────────────────────
+       Warm ivory paper + warm-ink text. `.dark` below overrides the raw vars
+       for the alternate dark theme. */
+    --background: 42 40% 94%;
+    --foreground: 30 9% 15%;
+    --card: 42 50% 98%;
+    --card-foreground: 30 9% 15%;
+    --popover: 42 50% 98%;
+    --popover-foreground: 30 9% 12%;
+    --primary: 227 97% 58%;
+    --primary-foreground: 0 0% 100%;
+    --highlight: 16 88% 51%;
+    --secondary: 42 28% 90%;
+    --secondary-foreground: 30 9% 18%;
+    --muted: 42 28% 90%;
+    --muted-foreground: 32 8% 40%;
+    --accent: 42 28% 90%;
+    --accent-foreground: 30 9% 18%;
+    --destructive: 5 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 22% 85%;
+    --input: 40 20% 80%;
+    --input-background: 44 40% 98%;
+    --input-foreground: 30 9% 14%;
+    --ring: 30 8% 60%;
+    --ring-width: 2px;
+    --ring-offset: 0px;
+    --radius: 0.5rem;
+
+    /* ── Olma compatibility layer ──────────────────────────────────────────
+       Legacy token names mapped onto the palette so existing components
+       recolour automatically. */
+    --color-bg: hsl(var(--background));
+    --color-fg: hsl(var(--foreground));
+    --color-muted: hsl(var(--muted-foreground));
+    --color-input-bg: hsl(var(--input-background));
+    --color-input-placeholder: hsl(32 6% 50%);
+    /* CTA flips per theme: ink-on-ivory in light, white-on-ink in dark. */
+    --color-cta: hsl(30 10% 13%);
+    --color-cta-fg: hsl(42 45% 97%);
+    --color-error: hsl(var(--destructive));
+
+    /* ── Pill / HUD tokens ─────────────────────────────────────────────────
+       The floating overlay components (recorder pill, formatting card, mode
+       pill) read these instead of hardcoded colours so they recolour per
+       theme. Light = frosted white glass; dark values are in `.dark`. */
+    --color-pill-bg: rgba(255, 255, 255, 0.72);
+    --color-pill-border: rgba(38, 32, 20, 0.1);
+    --color-pill-fg: hsl(30 9% 16%);
+    --color-pill-fg-muted: hsla(30, 9%, 16%, 0.58);
+    --color-pill-control: rgba(38, 32, 20, 0.06);
+    --color-pill-control-strong: rgba(38, 32, 20, 0.15);
+    --color-pill-divider: rgba(38, 32, 20, 0.12);
+    --shadow-pill: 0 1px 2px rgba(0, 0, 0, 0.4), 0 3px 6px rgba(0, 0, 0, 0.3),
+      0 6px 12px rgba(0, 0, 0, 0.35);
+    --radius-input: 10px;
+    --radius-pill: 18px;
+  }
+
+  .dark {
+    /* Re-map theme colours so a forced/nested .dark recomputes against the
+       dark raw vars below. */
+    --color-background: hsl(var(--background));
+    --color-foreground: hsl(var(--foreground));
+    --color-card: hsl(var(--card));
+    --color-card-foreground: hsl(var(--card-foreground));
+    --color-popover: hsl(var(--popover));
+    --color-popover-foreground: hsl(var(--popover-foreground));
+    --color-primary: hsl(var(--primary));
+    --color-primary-foreground: hsl(var(--primary-foreground));
+    --color-secondary: hsl(var(--secondary));
+    --color-secondary-foreground: hsl(var(--secondary-foreground));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+    --color-highlight: hsl(var(--highlight));
+    --color-accent: hsl(var(--accent));
+    --color-accent-foreground: hsl(var(--accent-foreground));
+    --color-border: hsl(var(--border));
+    --color-input: hsl(var(--input));
+    --color-input-background: hsl(var(--input-background));
+    --color-ring: hsl(var(--ring));
+
+    --background: 0 0% 11%;
+    --foreground: 0 0% 85%;
+    --card: 0 0% 13.3%;
+    --card-foreground: 0 0% 85%;
+    --popover: 0 0% 13.3%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 227 97% 58%;
+    --primary-foreground: 0 0% 100%;
+    --highlight: 16 88% 51%;
+    --secondary: 0 0% 17.6%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 17.6%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 17.6%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --input-background: 0 0% 15%;
+    --input-foreground: 0 0% 97%;
+    --ring: 0 0% 30%;
+
+    /* Olma legacy aliases recomputed for dark */
+    --color-bg: hsl(var(--background));
+    --color-fg: hsl(var(--foreground));
+    --color-muted: hsl(var(--muted-foreground));
+    --color-input-bg: hsl(var(--input-background));
+    --color-input-placeholder: hsl(0 0% 45%);
+
+    /* Solid-white CTA (matches Pad's dark:bg-white). */
+    --color-cta: #ffffff;
+    --color-cta-fg: #1a1813;
+
+    /* Dark-glass HUD tokens (the original pill look). */
+    --color-pill-bg: rgba(38, 38, 38, 0.85);
+    --color-pill-border: rgba(255, 255, 255, 0.07);
+    --color-pill-fg: #fdfdfc;
+    --color-pill-fg-muted: rgba(253, 253, 252, 0.65);
+    --color-pill-control: rgba(255, 255, 255, 0.08);
+    --color-pill-control-strong: rgba(255, 255, 255, 0.18);
+    --color-pill-divider: rgba(255, 255, 255, 0.12);
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    @apply border-border;
+  }
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    /* Pad renders body copy at medium weight; match it so text doesn't read
+       thin/spindly. Headings already set their own weight. */
+    @apply bg-background text-foreground font-sans font-medium;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: hsl(var(--foreground) / 0.18);
+    color: hsl(var(--foreground));
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ── Shadows (from Other Shapes) ─────────────────────────────────────────── */
+@layer utilities {
+  .shadow-lifted {
+    box-shadow: 0 0px 7px 0 rgba(0, 0, 0, 0.005),
+      0 0.5px 0.2px 0 rgba(0, 0, 0, 0.05), 0 0px 12px 5px rgba(100, 100, 100, 0),
+      0 1px 2px 0 rgba(0, 0, 0, 0.02);
+  }
+  .dark .shadow-lifted {
+    box-shadow: 0 0px 55px 15px rgba(0, 0, 0, 0.03), 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+  }
+  .shadow-card-sm {
+    box-shadow: rgba(14, 63, 126, 0.05) 0px 0px 0px 1px,
+      rgba(42, 51, 70, 0.03) 0px 1px 1px -0.5px, rgba(42, 51, 70, 0.03) 0px 2px 2px -1px,
+      rgba(42, 51, 70, 0.03) 0px 4px 4px -2px, rgba(42, 51, 70, 0.02) 0px 6px 6px -3px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .dark .shadow-card-sm {
+    box-shadow: 0 0 0 1px hsl(var(--border)),
+      rgba(0, 0, 0, 0.12) 0px 1px 1px -0.5px, rgba(0, 0, 0, 0.1) 0px 2px 2px -1px,
+      rgba(0, 0, 0, 0.08) 0px 4px 4px -2px, rgba(0, 0, 0, 0.06) 0px 6px 6px -3px;
+  }
+  .shadow-card,
+  .shadow-card-md {
+    box-shadow: rgba(14, 63, 126, 0.06) 0px 0px 0px 1px,
+      rgba(42, 51, 70, 0.03) 0px 1px 1px -0.5px, rgba(42, 51, 70, 0.04) 0px 2px 2px -1px,
+      rgba(42, 51, 70, 0.04) 0px 3px 3px -1.5px, rgba(42, 51, 70, 0.03) 0px 5px 5px -2.5px,
+      rgba(42, 51, 70, 0.03) 0px 10px 10px -5px, rgba(42, 51, 70, 0.03) 0px 24px 24px -8px;
+  }
+  .dark .shadow-card,
+  .dark .shadow-card-md {
+    box-shadow: 0 0 0 1px hsl(var(--border)),
+      rgba(0, 0, 0, 0.15) 0px 1px 1px -0.5px, rgba(0, 0, 0, 0.15) 0px 2px 2px -1px,
+      rgba(0, 0, 0, 0.12) 0px 3px 3px -1.5px, rgba(0, 0, 0, 0.1) 0px 5px 5px -2.5px,
+      rgba(0, 0, 0, 0.08) 0px 10px 10px -5px, rgba(0, 0, 0, 0.05) 0px 24px 24px -8px;
+  }
+}
+
+/* ── Typography scale (from Other Shapes) ────────────────────────────────── */
+@layer components {
+  .text--hero-title {
+    @apply text-3xl leading-[var(--leading-snug)] font-normal text-balance sm:text-3xl md:text-4xl;
+  }
+  .text--page-title {
+    @apply text-2xl leading-[var(--leading-tight)] font-medium text-balance;
+  }
+  .text--section-title {
+    @apply text-xl leading-[var(--leading-snug)] font-medium text-balance;
+  }
+  .text--card-title {
+    @apply text-lg leading-[var(--leading-tight)] font-medium text-balance;
+  }
+  .text--body {
+    @apply text-base leading-[var(--leading-normal)] text-pretty;
+  }
+  .text--body-muted {
+    @apply text-muted-foreground text-base leading-[var(--leading-normal)] text-pretty;
+  }
+  /* Canonical body paragraph — light weight, 16px, snug 1.4 line-height.
+     Single source for paragraph copy (customer stories + editorial blocks). */
+  .text--paragraph {
+    @apply text-base font-normal leading-[var(--leading-normal)] text-pretty;
+  }
+  .text--paragraph-muted {
+    @apply text-muted-foreground text-base font-normal leading-[var(--leading-normal)] text-pretty;
+  }
+  .text--small {
+    @apply text-[0.9375rem] leading-[var(--leading-normal)] text-pretty;
+  }
+  .text--small-muted {
+    @apply text-muted-foreground text-[0.9375rem] leading-[var(--leading-normal)] text-pretty;
+  }
+  .text--tiny-muted {
+    @apply text-muted-foreground text-[0.8125rem] leading-[var(--leading-normal)] text-pretty;
+  }
+  .text--label {
+    @apply text-sm leading-[var(--leading-normal)] font-medium block mb-1.5;
+  }
+  .text--feature-title {
+    @apply text-[1.5rem] leading-[var(--leading-tight)] font-medium;
+  }
+  .text--feature-body {
+    @apply text-muted-foreground text-[1.5rem] leading-[var(--leading-relaxed)] font-medium;
+  }
+}
+
+/* ── Layout + marketing utilities (from Other Shapes) ────────────────────── */
+@layer components {
+  .layout--center {
+    @apply flex items-center justify-center;
+  }
+  .layout--between {
+    @apply flex items-center justify-between;
+  }
+  .layout--col {
+    @apply flex flex-col;
+  }
+  .layout--col-sm {
+    @apply flex flex-col gap-2;
+  }
+  .layout--col-lg {
+    @apply flex flex-col gap-4;
+  }
+  .layout--row-sm {
+    @apply flex items-center gap-2;
+  }
+  .layout--row-lg {
+    @apply flex items-center gap-4;
+  }
+  .container--prose {
+    @apply mx-auto w-full;
+    max-width: var(--container-prose);
+  }
+  .section--landing {
+    @apply py-16 md:py-24;
+  }
+  .section--landing-sm {
+    @apply py-12 md:py-16;
+  }
+  .section--container {
+    @apply mx-auto px-6;
+    max-width: var(--container-max);
+  }
+  .section--gap {
+    margin-bottom: var(--section-mb);
+  }
+  .layout--header-bar {
+    @apply flex h-16 items-center px-5 sm:px-6 lg:px-8;
+  }
+}
+@media (min-width: 768px) {
+  .section--gap {
+    margin-bottom: var(--section-mb-lg);
+  }
+}
+
+/* ── Olma-specific staggered entry animations (preserved) ────────────────── */
+@layer utilities {
+  @keyframes enter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  .animate-enter {
+    animation-name: enter;
+    animation-duration: 650ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: both;
+  }
+  @keyframes spinner-enter {
+    from { opacity: 0; transform: translateX(-8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .animate-spinner-enter {
+    animation-name: spinner-enter;
+    animation-duration: 350ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    animation-fill-mode: both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-enter,
+    .animate-spinner-enter {
+      animation: none !important;
+    }
+  }
+}
+
+/* Blinking text caret for the /demo film (components/demo). */
+@keyframes olma-caret-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}

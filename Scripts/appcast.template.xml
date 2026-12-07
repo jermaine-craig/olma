@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Olma appcast template.
+
+    To cut a release:
+      1. ./bundle.sh   (produces a signed + notarised + stapled Olma.app at /Applications)
+      2. Wrap it in a DMG or zip for distribution. Example zip:
+           ditto -c -k --keepParent /Applications/Olma.app /tmp/Olma-X.Y.Z.zip
+      3. ./Scripts/sign_release.sh /tmp/Olma-X.Y.Z.zip
+         (prints sparkle:edSignature="…" length="…")
+      4. Copy this file to <release-host>/appcast.xml, prepend a new <item>
+         block, fill in <title>, <pubDate>, <sparkle:version>, the enclosure
+         url, the signature + length from step 3.
+      5. Upload the artifact to the same URL as the enclosure points to.
+
+    Hosting target (TBD, task #7): https://olma.app/appcast.xml served from a
+    Vercel-deployed static site for the marketing apex. Until that lands,
+    Sparkle's "Check for Updates…" will return a feed-not-found error — which
+    is fine because no notarised release has been published anyway.
+-->
+<rss version="2.0"
+     xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <channel>
+        <title>Olma</title>
+        <link>https://olma.app/appcast.xml</link>
+        <description>Olma updates</description>
+        <language>en</language>
+
+        <item>
+            <title>Version X.Y.Z</title>
+            <pubDate>Day, DD Mon YYYY HH:MM:SS +0000</pubDate>
+            <sparkle:version>1</sparkle:version>
+            <sparkle:shortVersionString>X.Y.Z</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>What's new</h3>
+                <ul>
+                    <li>...</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-X.Y.Z.zip"
+                       sparkle:edSignature="REPLACE_FROM_sign_release.sh"
+                       length="REPLACE_WITH_BYTES"
+                       type="application/octet-stream"/>
+        </item>
+    </channel>
+</rss>

@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Olma Sparkle appcast. Newest item at the top wins.
+
+    Cut a release: run ./bundle.sh, ditto the app into
+    site/public/releases/Olma-X.Y.Z.zip, run Scripts/sign_release.sh on the
+    zip to get edSignature + length, prepend an <item> here, then deploy the
+    site with the Vercel CLI (see CLAUDE.md). Skeleton in
+    Scripts/appcast.template.xml.
+-->
+<rss version="2.0"
+     xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"
+     xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <channel>
+        <title>Olma</title>
+        <link>https://olma.app/appcast.xml</link>
+        <description>Olma updates</description>
+        <language>en</language>
+
+        <item>
+            <title>Version 1.3.13</title>
+            <pubDate>Wed, 08 Jul 2026 13:48:55 +0000</pubDate>
+            <sparkle:version>35</sparkle:version>
+            <sparkle:shortVersionString>1.3.13</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.13</h3>
+                <ul>
+                    <li>You can always start dictating from your Home screen, even before you&#x27;ve set a shortcut.</li>
+                    <li>Setup can no longer leave you without a working shortcut, so you&#x27;re never stuck unable to record.</li>
+                    <li>During setup, Olma now tells you clearly if it still needs permission to paste your words into other apps.</li>
+                    <li>When you send feedback, we can now reply to you.</li>
+                    <li>Better support for VoiceOver.</li>
+                    <li>If you skip adding your email during setup, Olma no longer keeps it.</li>
+                    <li>More reliability improvements under the hood.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.13.dmg"
+                       sparkle:edSignature="377fDCTjUZqghX7GvZ48X6Sm1qZhfuy08I3MQrkxmkH9rbFdUJP/vupNFItV32UKeFVeD+MENRfjQPQq47ByAA=="
+                       length="9762574"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.12</title>
+            <pubDate>Fri, 03 Jul 2026 07:49:30 +0000</pubDate>
+            <sparkle:version>34</sparkle:version>
+            <sparkle:shortVersionString>1.3.12</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.12</h3>
+                <ul>
+                    <li>When Olma cleans up what you said or turns it into an email, your text is ready and pasted a little sooner.</li>
+                    <li>More reliability improvements under the hood.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.12.dmg"
+                       sparkle:edSignature="AbsqAh9o9BsgHQz8qcpAvS/QG4Qc4OZ/cKuBbanQ/LyMpV9zmR0+rMN9XwOwKw0po5W/OSRbdnLpvsKq5j/dBg=="
+                       length="9759069"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.11</title>
+            <pubDate>Wed, 01 Jul 2026 10:35:04 +0000</pubDate>
+            <sparkle:version>33</sparkle:version>
+            <sparkle:shortVersionString>1.3.11</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.11</h3>
+                <ul>
+                    <li>Your recordings no longer disappear from History after you delete one.</li>
+                    <li>Olma keeps using the microphone you picked, even if it briefly disconnects (like AirPods reconnecting).</li>
+                    <li>Adding the same word to your Dictionary twice no longer causes problems when you remove it.</li>
+                    <li>If the speech model did not finish setting up, Olma now repairs it on its own instead of getting stuck.</li>
+                    <li>Cancelling a recording no longer looks like an error.</li>
+                    <li>Better support for VoiceOver, keyboard control, and Reduce Motion.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.11.dmg"
+                       sparkle:edSignature="l+WdrohMlMK+2dJP22qBTdwfAZHKaJ9XcFdsvmT+qa8tPJdRkFlSUkh/zz5Iv3I/VmeZZIrsySxQISNCyKceBg=="
+                       length="9758511"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.10</title>
+            <pubDate>Sun, 28 Jun 2026 16:44:28 +0000</pubDate>
+            <sparkle:version>32</sparkle:version>
+            <sparkle:shortVersionString>1.3.10</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.10</h3>
+                <ul>
+                    <li>Fixes a rare crash that could happen right after you finished dictating, as Olma pasted your text into the app you were using.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.10.dmg"
+                       sparkle:edSignature="xqOjnFRsEoawLHND53IBxyoLKc54+CeJz87RN1Ei9kg9oUCMktUlS/bLWkj+JEJhV93vajrLUuIhqZC4ZDFpAg=="
+                       length="9736758"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.9</title>
+            <pubDate>Sun, 28 Jun 2026 11:13:35 +0000</pubDate>
+            <sparkle:version>31</sparkle:version>
+            <sparkle:shortVersionString>1.3.9</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.9</h3>
+                <ul>
+                    <li>If a recording fails, you can now tap "Try again" to run it again and get your text back.</li>
+                    <li>Coming back after time offline now offers a quick "Retry" to check your subscription, instead of asking you to subscribe again.</li>
+                    <li>You can finish setup and start dictating even while the speech model is still downloading.</li>
+                    <li>Pasting your text is faster and no longer freezes for a moment.</li>
+                    <li>A failed recording no longer copies an error message to your clipboard by mistake.</li>
+                    <li>More reliability and security improvements under the hood.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.9.dmg"
+                       sparkle:edSignature="ZpS/RjMyFH+OEhnKlM+sMD8CpEZpQMoHf0BRb+Js37SFnYtDq9q+s+LyfIKYgaOhwqNDiI38fnXtpjHprETwBg=="
+                       length="9735765"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.8</title>
+            <pubDate>Thu, 25 Jun 2026 09:57:19 +0000</pubDate>
+            <sparkle:version>30</sparkle:version>
+            <sparkle:shortVersionString>1.3.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.8</h3>
+                <ul>
+                    <li>If Olma can't find a microphone, it now tells you what to do and gives you a button to open your Sound settings, instead of leaving you stuck.</li>
+                    <li>Fixed some rare crashes that could happen when you start or stop a recording quickly, or when you paste with certain keyboard layouts.</li>
+                    <li>Your find-and-replace rules now work the same way every time you open Olma. Before, two overlapping rules could give a different result after a restart.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.8.dmg"
+                       sparkle:edSignature="ji10lWbhgSnkMyE8CBs2PTuTXHjJdai2siJK8ZUXYGFUSE8hBJH381caPvO1UggPYzuC6bCmeGcj9NOur6lmBg=="
+                       length="9708058"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.7</title>
+            <pubDate>Wed, 24 Jun 2026 09:53:13 +0000</pubDate>
+            <sparkle:version>29</sparkle:version>
+            <sparkle:shortVersionString>1.3.7</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.7</h3>
+                <ul>
+                    <li>In your dictionary, a word you add so Olma spells it correctly now shows a small "word" tag, so it's easy to tell apart from your find-and-replace rules.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.7.dmg"
+                       sparkle:edSignature="ytSmA4eh6ez0PgntzJEoFBj94Z87xLXsbMWMRtZjcm4Lu0g4H6editN0ZckI2UEddqsewB7CIj+6CXlaPKTuDg=="
+                       length="9696502"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.6</title>
+            <pubDate>Wed, 24 Jun 2026 03:47:37 +0000</pubDate>
+            <sparkle:version>28</sparkle:version>
+            <sparkle:shortVersionString>1.3.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.6</h3>
+                <ul>
+                    <li>On first launch, the email step no longer shows a warning while you're still typing. It only appears if you continue with an address that isn't quite right.</li>
+                    <li>Olma now warms up its speech model quietly in the background right after setup, so your very first dictation is ready straight away.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.6.dmg"
+                       sparkle:edSignature="b563R38nY14pfdrzofPI7+w1R5Y+ci0lZjvU+ius2JjKamp1uuQ5tHkTaLeIPiC8xvk2GoUXIzGDHsudnAcnAw=="
+                       length="9697445"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.5</title>
+            <pubDate>Wed, 24 Jun 2026 02:42:52 +0000</pubDate>
+            <sparkle:version>27</sparkle:version>
+            <sparkle:shortVersionString>1.3.5</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.5</h3>
+                <ul>
+                    <li>Recording now starts the moment you ask. We removed a brief "getting ready" pause that could appear first.</li>
+                    <li>If Olma needs a longer moment to warm up the first time (usually after a macOS update), it now shows the seconds passing, so you can see it's working and not stuck.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.5.dmg"
+                       sparkle:edSignature="k96WOcg4Qd2w4Ptg1fnasrJsy9uE3XPeOpio9W3bTodK9zAMHvkEQhuac5G4RcnLsySjbGBoclK+To+oelVeCA=="
+                       length="9694640"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.4</title>
+            <pubDate>Tue, 23 Jun 2026 11:37:06 +0000</pubDate>
+            <sparkle:version>26</sparkle:version>
+            <sparkle:shortVersionString>1.3.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.4</h3>
+                <ul>
+                    <li>Fixed rare cases where Olma could ask you to subscribe even though you'd already paid, or before your free trial had started. Your subscription and trial are now read more reliably when Olma opens.</li>
+                    <li>Olma detects the language you speak on its own, so there's no language setting to worry about. Just speak, in any of 25 languages.</li>
+                    <li>If Olma ever can't paste or save what you said, it now tells you clearly and keeps your words safe, instead of looking like nothing went wrong.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.4.dmg"
+                       sparkle:edSignature="uRLCrHzZEFk/q5YDu+mwNr1dkqZiouTZj+pVQV36aKVz2xxsS3eq2Yzp8nB2R9Cf+DtsLpJteybiatueEkX9CQ=="
+                       length="9687972"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.3</title>
+            <pubDate>Mon, 22 Jun 2026 15:22:40 +0000</pubDate>
+            <sparkle:version>25</sparkle:version>
+            <sparkle:shortVersionString>1.3.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.3</h3>
+                <ul>
+                    <li>Sometimes Olma needs a short moment to get ready, usually the first time you open it after you update your Mac.</li>
+                    <li>You'll now see a "Warming up" message so you know it's working, and it clears as soon as Olma is ready.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.3.dmg"
+                       sparkle:edSignature="j2XbCMsF2PO6Z8wBmBLvXfoRSD3MhKWS8DxdFKKugXjaLDL5T4dFDmQOUPu1zmtzgEzcTHU+OtAFXwwqwW1NAg=="
+                       length="9702395"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.2</title>
+            <pubDate>Mon, 22 Jun 2026 14:16:33 +0000</pubDate>
+            <sparkle:version>24</sparkle:version>
+            <sparkle:shortVersionString>1.3.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.2</h3>
+                <ul>
+                    <li>Words you add to your vocabulary now get the right capitalisation in what Olma writes. For example, "github" becomes "GitHub".</li>
+                    <li>Fixed the recording bar getting stuck on "Connecting". This could happen with some Bluetooth microphones or AirPods.</li>
+                    <li>Olma is steadier when you stop a recording or quickly start another one.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.2.dmg"
+                       sparkle:edSignature="AiSqmDz+vMKI5/y47Dboa06NXrakg5Vlhs3lSXuN26dKY44CnCBDjbrv0dpctB6wr7cCrZ8UBuWqluQm9GD5Cw=="
+                       length="9693909"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.1</title>
+            <pubDate>Mon, 22 Jun 2026 05:56:48 +0000</pubDate>
+            <sparkle:version>23</sparkle:version>
+            <sparkle:shortVersionString>1.3.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.1</h3>
+                <ul>
+                    <li>When you open Olma, you'll no longer see the free trial bar flash for a moment if you've already paid.</li>
+                    <li>In Formatted mode, Olma now writes down exactly what you say. Even if it sounds like an instruction, Olma just writes it, instead of trying to do it.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.1.dmg"
+                       sparkle:edSignature="cMil7ugUazyB0NTSH5QgtL1F1KVU0d+X2udUt1zdYpKTt3fpw3KUcz5brUOUeT02i90W9D7Dw7EFq2ZNbvTvBg=="
+                       length="9697520"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.3.0</title>
+            <pubDate>Sun, 21 Jun 2026 16:46:00 +0000</pubDate>
+            <sparkle:version>22</sparkle:version>
+            <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.3.0</h3>
+                <p>Speak in any language, and Olma writes it in English.</p>
+                <ul>
+                    <li>Turn on "Translate to English" in Settings or the menu bar.</li>
+                    <li>Then speak in any language, and Olma types it out in clear English.</li>
+                    <li>It all happens on your Mac. If you're already speaking English, nothing changes.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.3.0.dmg"
+                       sparkle:edSignature="tOiAcXUoPEHS3Bj0aOe/lmvMQdC2M+i1ISn750MtXhXCtdNSfVI/ZNNs1TLhSA7ITK4CJjEcueSGQgRZMGdvCw=="
+                       length="9696288"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.2.0</title>
+            <pubDate>Sun, 21 Jun 2026 16:01:54 +0000</pubDate>
+            <sparkle:version>21</sparkle:version>
+            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.2.0</h3>
+                <ul>
+                    <li>New appearance setting: choose System, Light, or Dark in Settings.</li>
+                    <li>The whole app follows your theme — windows, sidebar, settings, and the recorder pill.</li>
+                    <li>The recorder pill's volume meter now fills smoothly instead of stepping row by row.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.2.0.dmg"
+                       sparkle:edSignature="V/JEi0nwIIjTgw3qzPnBFES6+7DlNvarBmj2pnGjn6tOHq78fW6339+8lBR9h3j9iK4OE1ejlktaEBq8uSkADA=="
+                       length="9684232"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.1.2</title>
+            <pubDate>Sun, 21 Jun 2026 07:35:35 +0000</pubDate>
+            <sparkle:version>20</sparkle:version>
+            <sparkle:shortVersionString>1.1.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.1.2</h3>
+                <ul>
+                    <li>Resolved a crash that could happen when you closed the main window and then clicked back into Olma.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.1.2.dmg"
+                       sparkle:edSignature="9urWnpopkRLpgVA1s65tofaczaO4H1UpxHSe9XUXz6xN0B/P8Rih6MZxvtitrRAObnKwClA3Zj+d9d5MTOlWDg=="
+                       length="9669287"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.1.1</title>
+            <pubDate>Sun, 21 Jun 2026 05:43:35 +0000</pubDate>
+            <sparkle:version>19</sparkle:version>
+            <sparkle:shortVersionString>1.1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.1.1</h3>
+                <ul>
+                    <li>Empty or silent recordings no longer paste a placeholder. You now see a brief "no speech" notice instead.</li>
+                    <li>A failed transcription shows a clear "try again" notice rather than just an error sound.</li>
+                    <li>Recordings no longer get stuck when the screen locks or a system dialog appears mid-capture.</li>
+                    <li>A single-modifier hotkey no longer fires from key combos like Cmd+Opt+Esc.</li>
+                    <li>The recordings list no longer shows duplicate entries.</li>
+                    <li>If your subscription cannot be verified after a long spell offline, Olma now prompts you to reconnect instead of showing the trial paywall.</li>
+                    <li>Clearer guidance when Input Monitoring or Accessibility access is needed.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.1.1.dmg"
+                       sparkle:edSignature="rBo0KKEfw41JzTVKuO0HuEICuLJEWsW8+iJQMw0ixvYHqrw4q5YSFYvOBJoaAcYRou9u9AMwHicrLoBZNYYqCw=="
+                       length="9669466"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.1.0</title>
+            <pubDate>Sat, 20 Jun 2026 15:06:20 +0000</pubDate>
+            <sparkle:version>18</sparkle:version>
+            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.1.0</h3>
+                <ul>
+                    <li>Olma installs and runs on macOS 14 Sonoma, 15 Sequoia, and newer, not just macOS 26.</li>
+                    <li>Plain dictation works exactly the same on every supported version of macOS.</li>
+                    <li>AI rewriting modes like Email stay available on Macs that support Apple Intelligence.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.1.0.dmg"
+                       sparkle:edSignature="GLhclHOkluCpwiCjfmm6m3T371xmQWZ3OzROGs6UTZCO25QGRKYkWwMSUZvz07tDMDpOEr8q1IWxIYO23SU1Dw=="
+                       length="9653305"
+                       type="application/x-apple-diskimage"/>
+        </item>
+
+        <item>
+            <title>Version 1.0.0</title>
+            <pubDate>Sat, 20 Jun 2026 14:21:11 +0000</pubDate>
+            <sparkle:version>17</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h3>Olma 1.0.0</h3>
+                <ul>
+                    <li>Faster first transcription — the model now warms up on launch.</li>
+                    <li>Reliable paste when you switch apps mid-recording.</li>
+                    <li>Menu-bar language changes now sync to Settings.</li>
+                    <li>Clearer licence and subscription status.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://olma.app/releases/Olma-1.0.0.dmg"
+                       sparkle:edSignature="eIm4DXQVIMBCFxsryaMbsq2iE9DaLMqWyJDYxV+GB/C6TSbGS57y/uiuhgMeC4GzGU1BxCWDJ1jP/P9B5oYRAA=="
+                       length="9648398"
+                       type="application/x-apple-diskimage"/>
+        </item>
+    </channel>
+</rss>

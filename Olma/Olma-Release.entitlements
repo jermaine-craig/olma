@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+    Olma — locked-down Release entitlements. **Currently a blueprint only.**
+
+    To actually engage this you must:
+      1. Sign `libautocorrect_swift.dylib` with the same Developer ID as the
+         app (not ad-hoc `-`). Update `bundle.sh` / `run.sh` to call
+         `codesign --sign "$DEVELOPER_ID" --force --options runtime ./build/libautocorrect_swift.dylib`.
+      2. Update `bundle.sh` to pass `--entitlements Olma/Olma-Release.entitlements`
+         (instead of `Olma/Olma.entitlements`) and `--options runtime`.
+      3. Migrate `~/Library/Application Support/com.othershapes.olma/` data
+         into the sandbox container at
+         `~/Library/Containers/com.othershapes.olma/Data/...` — write a one-shot
+         migration helper in `AppPreferences.init`. Reads of legacy locations
+         will get sandbox-denied otherwise.
+      4. Test paste against several target apps (Safari, VS Code, Slack,
+         Terminal) — AppleEvents path is sensitive to the sandbox.
+      5. Test mic capture from built-in + AirPods + USB headset under
+         sandbox; TCC prompts will re-fire because the bundle ID is the same
+         but entitlements differ.
+
+    Until those are done, Debug builds (and the current `bundle.sh`) keep
+    using `Olma/Olma.entitlements` (the permissive sibling) so the dev loop
+    isn't broken.
+
+    See P0.2 in `output/2026-05-12-olma-full-audit.md`.
+-->
+<plist version="1.0">
+<dict>
+    <!-- App Sandbox: confines file system, network, and IPC. -->
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+
+    <!-- Microphone (modern key; do NOT pair with the legacy `device.audio-input`). -->
+    <key>com.apple.security.device.microphone</key>
+    <true/>
+
+    <!-- Outbound HTTPS for model downloads, updates, and the mailing-list opt-in. -->
+    <key>com.apple.security.network.client</key>
+    <true/>
+
+    <!-- Accessibility — required for the CGEvent-based paste path. -->
+    <key>com.apple.security.accessibility</key>
+    <true/>
+
+    <!-- Send Apple events to the focused app so we can `NSRunningApplication.activate`
+         right before posting Cmd+V. Without this, paste lands in Olma itself. -->
+    <key>com.apple.security.automation.apple-events</key>
+    <true/>
+
+    <!-- NOTE: the library-validation waiver is deliberately absent.
+         Engaging this means autocorrect-swift dylib MUST be Developer ID signed. -->
+</dict>
+</plist>

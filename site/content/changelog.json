@@ -1,0 +1,196 @@
+[
+  {
+    "version": "1.3.13",
+    "date": "8 Jul 2026",
+    "summary": "Setup is smoother, and Olma is easier for everyone to reach.",
+    "items": [
+      "You can always start dictating from your Home screen, even before you've set a shortcut.",
+      "Setup can no longer leave you without a working shortcut, so you're never stuck unable to record.",
+      "During setup, Olma now tells you clearly if it still needs permission to paste your words into other apps.",
+      "When you send feedback, we can now reply to you.",
+      "Better support for VoiceOver.",
+      "If you skip adding your email during setup, Olma no longer keeps it.",
+      "More reliability improvements under the hood."
+    ]
+  },
+  {
+    "version": "1.3.12",
+    "date": "3 Jul 2026",
+    "summary": "Tidying up your words and writing emails now feels a little faster.",
+    "items": [
+      "When Olma cleans up what you said or turns it into an email, your text is ready and pasted a little sooner.",
+      "More reliability improvements under the hood."
+    ]
+  },
+  {
+    "version": "1.3.11",
+    "date": "1 Jul 2026",
+    "summary": "A more reliable Olma, with fixes to History, your Dictionary, microphones, and setup.",
+    "items": [
+      "Your recordings no longer disappear from History after you delete one.",
+      "Olma keeps using the microphone you picked, even if it briefly disconnects (like AirPods reconnecting).",
+      "Adding the same word to your Dictionary twice no longer causes problems when you remove it.",
+      "If the speech model did not finish setting up, Olma now repairs it on its own instead of getting stuck.",
+      "Cancelling a recording no longer looks like an error.",
+      "Better support for VoiceOver, keyboard control, and Reduce Motion."
+    ]
+  },
+  {
+    "version": "1.3.10",
+    "date": "28 Jun 2026",
+    "summary": "Fixes a crash when pasting your dictated text",
+    "items": [
+      "Fixes a rare crash that could happen right after you finished dictating, as Olma pasted your text into the app you were using."
+    ]
+  },
+  {
+    "version": "1.3.9",
+    "date": "28 Jun 2026",
+    "summary": "Recover failed recordings, smoother setup, and reliability fixes",
+    "items": [
+      "If a recording fails, you can now tap \"Try again\" to run it again and get your text back.",
+      "Coming back after time offline now offers a quick \"Retry\" to check your subscription, instead of asking you to subscribe again.",
+      "You can finish setup and start dictating even while the speech model is still downloading.",
+      "Pasting your text is faster and no longer freezes for a moment.",
+      "A failed recording no longer copies an error message to your clipboard by mistake.",
+      "More reliability and security improvements under the hood."
+    ]
+  },
+  {
+    "version": "1.3.8",
+    "date": "25 Jun 2026",
+    "summary": "A steadier Olma, with clearer help when no microphone is found.",
+    "items": [
+      "If Olma can't find a microphone, it now tells you what to do and gives you a button to open your Sound settings, instead of leaving you stuck.",
+      "Fixed some rare crashes that could happen when you start or stop a recording quickly, or when you paste with certain keyboard layouts.",
+      "Your find-and-replace rules now work the same way every time you open Olma. Before, two overlapping rules could give a different result after a restart."
+    ]
+  },
+  {
+    "version": "1.3.7",
+    "date": "24 Jun 2026",
+    "summary": "A clearer dictionary.",
+    "items": [
+      "In your dictionary, a word you add so Olma spells it correctly now shows a small \"word\" tag, so it's easy to tell apart from your find-and-replace rules."
+    ]
+  },
+  {
+    "version": "1.3.6",
+    "date": "24 Jun 2026",
+    "summary": "A smoother first-time setup.",
+    "items": [
+      "On first launch, the email step no longer shows a warning while you're still typing. It only appears if you continue with an address that isn't quite right.",
+      "Olma now warms up its speech model quietly in the background right after setup, so your very first dictation is ready straight away."
+    ]
+  },
+  {
+    "version": "1.3.5",
+    "date": "24 Jun 2026",
+    "summary": "Recording starts instantly again, and long warm-ups now show their progress.",
+    "items": [
+      "Recording now starts the moment you ask. We removed a brief \"getting ready\" pause that could appear first.",
+      "If Olma needs a longer moment to warm up the first time (usually after a macOS update), it now shows the seconds passing, so you can see it's working and not stuck."
+    ]
+  },
+  {
+    "version": "1.3.4",
+    "date": "23 Jun 2026",
+    "summary": "Olma no longer asks you to subscribe when it shouldn't, and a couple of things are clearer.",
+    "items": [
+      "Fixed rare cases where Olma could ask you to subscribe even though you'd already paid, or before your free trial had started. Your subscription and trial are now read more reliably when Olma opens.",
+      "Olma detects the language you speak on its own, so there's no language setting to worry about. Just speak, in any of 25 languages.",
+      "If Olma ever can't paste or save what you said, it now tells you clearly and keeps your words safe, instead of looking like nothing went wrong."
+    ]
+  },
+  {
+    "version": "1.3.3",
+    "date": "22 Jun 2026",
+    "summary": "Olma now tells you when it's getting ready to use.",
+    "items": [
+      "Sometimes Olma needs a short moment to get ready, usually the first time you open it after you update your Mac.",
+      "You'll now see a \"Warming up\" message so you know it's working, and it clears as soon as Olma is ready."
+    ]
+  },
+  {
+    "version": "1.3.2",
+    "date": "22 Jun 2026",
+    "summary": "A few fixes to make Olma steadier and tidy up your custom words.",
+    "items": [
+      "Words you add to your vocabulary now get the right capitalisation in what Olma writes. For example, \"github\" becomes \"GitHub\".",
+      "Fixed the recording bar getting stuck on \"Connecting\". This could happen with some Bluetooth microphones or AirPods.",
+      "Olma is steadier when you stop a recording or quickly start another one."
+    ]
+  },
+  {
+    "version": "1.3.1",
+    "date": "22 Jun 2026",
+    "summary": "Two small fixes to make Olma smoother and more predictable.",
+    "items": [
+      "When you open Olma, you'll no longer see the free trial bar flash for a moment if you've already paid.",
+      "In Formatted mode, Olma now writes down exactly what you say. Even if it sounds like an instruction, Olma just writes it, instead of trying to do it."
+    ]
+  },
+  {
+    "version": "1.3.0",
+    "date": "21 Jun 2026",
+    "summary": "Speak in any language, and Olma writes it in English.",
+    "items": [
+      "Turn on 'Translate to English' in Settings or the menu bar.",
+      "Then speak in any language, and Olma types it out in clear English.",
+      "It all happens on your Mac. If you're already speaking English, nothing changes."
+    ]
+  },
+  {
+    "version": "1.2.0",
+    "date": "21 Jun 2026",
+    "summary": "Olma now has a dark mode.",
+    "items": [
+      "Pick how Olma looks: Light, Dark, or match your Mac. It's in Settings.",
+      "Every part of Olma follows your choice.",
+      "The small recording bar now moves smoothly as you speak."
+    ]
+  },
+  {
+    "version": "1.1.2",
+    "date": "21 Jun 2026",
+    "summary": "Fixed a crash when you reopen Olma's window.",
+    "items": [
+      "Olma no longer crashes if you close its window and then open it again."
+    ]
+  },
+  {
+    "version": "1.1.1",
+    "date": "21 Jun 2026",
+    "summary": "Small fixes to make Olma more reliable.",
+    "items": [
+      "If you don't say anything, Olma now shows a short 'no speech' message instead of typing nothing.",
+      "If something goes wrong, Olma now says 'try again' instead of only playing an error sound.",
+      "Recording no longer gets stuck if your screen locks or a pop-up appears while you speak.",
+      "Your shortcut no longer starts recording by accident when you press other keys.",
+      "Your list of recordings no longer shows the same item twice.",
+      "If Olma has been offline a while and can't check your subscription, it asks you to reconnect instead of asking you to start a trial again.",
+      "Clearer steps when Olma needs your permission to use the keyboard."
+    ]
+  },
+  {
+    "version": "1.1.0",
+    "date": "20 Jun 2026",
+    "summary": "Olma now works on more versions of macOS.",
+    "items": [
+      "Olma runs on macOS 14 and newer, not just the latest version.",
+      "Basic dictation works the same on every supported version.",
+      "Smart writing modes, like Email, work on Macs that support Apple Intelligence."
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "20 Jun 2026",
+    "summary": "The first version of Olma.",
+    "items": [
+      "Press your shortcut, speak, and your words appear in whatever app you're using.",
+      "Everything stays private. Your voice and your words never leave your Mac. No cloud, no account.",
+      "Writing modes like Email and Formatted tidy up what you say, so it's ready to send.",
+      "Speak in your own language, teach Olma the names and words you use, and it types right where your cursor is."
+    ]
+  }
+]

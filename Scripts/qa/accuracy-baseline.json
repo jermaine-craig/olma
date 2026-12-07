@@ -1,0 +1,8 @@
+{
+  "bucket.jargon.wer": 0.02631578947368421,
+  "bucket.mixed.wer": 0.0,
+  "bucket.numbers.wer": 0.0,
+  "bucket.prose.wer": 0.020833333333333332,
+  "bucket.punctuation.wer": 0.0,
+  "overall.wer": 0.011428571428571429
+}

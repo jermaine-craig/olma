@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Olma</string>
+	<key>CFBundleName</key>
+	<string>Olma</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon.icns</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Audio Files</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.audio</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Olma needs microphone access to record audio for transcription.</string>
+	<key>NSAccessibilityUsageDescription</key>
+	<string>Olma needs accessibility access to provide system-wide functionality.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Olma uses Apple events to activate the focused app right before pasting your transcription into it.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.othershapes.olma</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>olma</string>
+			</array>
+		</dict>
+	</array>
+	<key>SUFeedURL</key>
+	<string>https://olma.app/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>Ou9mIpHhXuq5dDLXwrJ0O63MsFH3eI7Fyn2kUZaN4k4=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+</dict>
+</plist>

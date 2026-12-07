@@ -1,0 +1,25 @@
+# https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference#package-ecosystem-
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "swift"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "bundler"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  # No cargo updates for /asian-autocorrect: it's a vendored third-party Rust
+  # fork (huacnlee/autocorrect) we don't patch — only the compiled dylib ships,
+  # never the crates. Dependabot also can't resolve the submodule's lockfile and
+  # failed every week with unknown_error on all crates. The gitsubmodule updater
+  # below still bumps the submodule pointer itself, which is what we want.
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      interval: "weekly"

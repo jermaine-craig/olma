@@ -1,0 +1,7 @@
+{
+  "cold_start.median_ms": 1155.909,
+  "first_transcribe_cold.median_ms": 328.283,
+  "first_transcribe_warm.median_ms": 77.149,
+  "pill_render.median_ms": 8.4,
+  "pill_warmed.median_ms": 1934.194
+}

@@ -1,0 +1,83 @@
+name: Security Check
+
+# Secret + dependency scanning. These checks are cross-platform, so they run on
+# ubuntu-latest (~1/10th the cost of a macOS runner) and stay automatic on every
+# push/PR + a weekly sweep. The macOS-only gates (plutil entitlement/plist lint
+# and the Swift/entitlement code checks in Scripts/security_scan.sh) moved to the
+# manual "Build Check" workflow, which runs before each release.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "21 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          # Deliberately do NOT check out the vendored asian-autocorrect
+          # submodule. Its third-party Cargo.lock + Node build-tooling lockfiles
+          # aren't ours to patch and never ship in the app (only the compiled
+          # dylib does), so we exclude them from the dependency scan by not
+          # materialising them here. gitleaks scans the main repo's history
+          # (submodule content isn't part of it), so secret scanning is unaffected.
+          submodules: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install security tools
+        run: |
+          # gitleaks' go.mod still declares the legacy zricethezav module path
+          # even though the repo moved to gitleaks/gitleaks — install via that.
+          go install github.com/zricethezav/gitleaks/v8@latest
+          go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Scan git history for secrets
+        run: gitleaks detect --source . --redact --verbose
+
+      - name: Scan dependencies for known vulnerabilities
+        run: |
+          set -uo pipefail
+          # osv-scanner exits non-zero on ANY advisory it finds, including ones
+          # with no fix available (e.g. an unfixable transitive CVE). That blocks
+          # main with nothing to patch — exactly what happened with Sparkle 2.9.1.
+          # Policy: fail ONLY when at least one advisory has a known fixed version
+          # (i.e. it's actionable — upgrade the package). Unfixable advisories are
+          # still printed in the log as a warning, but don't fail the gate.
+          osv-scanner scan source --recursive --format json . > osv.json || true
+          if ! jq -e 'has("results")' osv.json >/dev/null 2>&1; then
+            echo "::error::osv-scanner did not produce valid JSON output — treating as failure"
+            cat osv.json || true
+            exit 1
+          fi
+          total=$(jq '[.results[]?.packages[]?.vulnerabilities[]?] | length' osv.json)
+          fixable=$(jq '[.results[]?.packages[]?.vulnerabilities[]?
+            | select(any(.affected[]?.ranges[]?.events[]?; has("fixed")))] | length' osv.json)
+          echo "osv-scanner: ${total} advisory(ies) affecting our dependencies, ${fixable} with an available fix."
+          if [ "$total" -gt 0 ]; then
+            echo "--- advisories ---"
+            jq -r '.results[]? | .source.path as $src | .packages[]?
+              | .package as $p | .vulnerabilities[]?
+              | "  \(.id)  \($p.ecosystem)/\($p.name)@\($p.version)  fix:\(if any(.affected[]?.ranges[]?.events[]?; has("fixed")) then "AVAILABLE" else "none" end)  [\($src)]"' osv.json
+          fi
+          if [ "$fixable" -gt 0 ]; then
+            echo "::error::${fixable} fixable vulnerability(ies) found — upgrade the affected package(s)."
+            exit 1
+          fi
+          if [ "$total" -gt 0 ]; then
+            echo "::warning::${total} vulnerability(ies) found but none have an available fix — not blocking."
+          fi
+          echo "Dependency scan passed."

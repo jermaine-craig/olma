@@ -1,0 +1,13 @@
+{
+  "images" : [
+    {
+      "filename" : "triangle.svg",
+      "idiom" : "universal",
+      "template-rendering-intent" : "template"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
