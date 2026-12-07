@@ -22,7 +22,7 @@ jobs:
           submodules: recursive
 
       - name: Cache Swift Packages
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: SourcePackages
           key: spm-${{ runner.os }}-${{ hashFiles('Package.resolved') }}
@@ -30,7 +30,7 @@ jobs:
             spm-${{ runner.os }}-
 
       - name: Cache Cargo
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
