@@ -48,7 +48,20 @@ export default function Home() {
                 <WatchDemoButton size="sm" />
               </div>
             }
-            note="Available for macOS 14 or later"
+            note={
+              <>
+                Free and{" "}
+                <a
+                  href="https://github.com/jermaine-craig/olma"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-foreground"
+                >
+                  open source
+                </a>{" "}
+                · macOS 14 or later
+              </>
+            }
           />
         </GridRow>
 
